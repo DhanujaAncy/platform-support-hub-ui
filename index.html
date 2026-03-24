@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en" style="width:100%;height:100%;margin:0;padding:0;">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Platform Support Hub</title>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-left">
+    <div class="logo-icon">⚡</div>
+    <div class="logo-text">
+      <h1>Platform Support Hub</h1>
+      <p>Microservice Team · Cliq · SalesIQ · Arattai</p>
+    </div>
+  </div>
+  <div class="header-right">
+    <div class="search-bar">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      Search tasks &amp; tickets...
+    </div>
+    <button class="btn-new-ticket" onclick="openModal()">+ New Ticket</button>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tabs">
+  <div class="tab active" data-tab="overview" onclick="switchTab('overview', this)">Overview</div>
+  <div class="tab" data-tab="tickets" onclick="switchTab('tickets', this)">Tasks <span class="tab-badge" id="badge-tickets">4</span></div>
+  <div class="tab" data-tab="team" onclick="switchTab('team', this)">Team <span class="tab-badge" id="badge-team">6</span></div>
+</div>
+
+<!-- ===================== OVERVIEW TAB ===================== -->
+<div id="tab-overview" class="tab-content active">
+  <div class="main">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Active Tasks</div>
+        <div class="stat-number blue">8</div>
+        <div class="stat-sub">2 completed</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Open Tickets</div>
+        <div class="stat-number orange">4</div>
+        <div class="stat-sub">8 total</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Critical</div>
+        <div class="stat-number red">3</div>
+        <div class="stat-sub">needs attention</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Unassigned</div>
+        <div class="stat-number purple">6</div>
+        <div class="stat-sub">waiting for pickup</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Product Breakdown</div>
+      <div class="products-grid">
+        <div class="product-card">
+          <div class="product-header"><div class="product-dot" style="background:#6b8cff;"></div><span class="product-name">Cliq</span></div>
+          <div class="product-metrics">
+            <div><div class="metric-value" style="color:#6b8cff;">2</div><div class="metric-label">Active Tasks</div></div>
+            <div><div class="metric-value" style="color:#f59e0b;">2</div><div class="metric-label">Open Tickets</div></div>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" style="width:50%;background:#6b8cff;"></div></div>
+          <div class="progress-text">2/4 tasks done</div>
+        </div>
+        <div class="product-card">
+          <div class="product-header"><div class="product-dot" style="background:#06b6d4;"></div><span class="product-name">SalesIQ</span></div>
+          <div class="product-metrics">
+            <div><div class="metric-value" style="color:#6b8cff;">3</div><div class="metric-label">Active Tasks</div></div>
+            <div><div class="metric-value" style="color:#f59e0b;">1</div><div class="metric-label">Open Tickets</div></div>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" style="width:0%;background:#06b6d4;"></div></div>
+          <div class="progress-text">0/3 tasks done</div>
+        </div>
+        <div class="product-card">
+          <div class="product-header"><div class="product-dot" style="background:#f59e0b;"></div><span class="product-name">Arattai</span></div>
+          <div class="product-metrics">
+            <div><div class="metric-value" style="color:#ef4444;">3</div><div class="metric-label">Active Tasks</div></div>
+            <div><div class="metric-value" style="color:#f59e0b;">1</div><div class="metric-label">Open Tickets</div></div>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" style="width:0%;background:#f59e0b;"></div></div>
+          <div class="progress-text">0/3 tasks done</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bottom-grid">
+      <div class="section">
+        <div class="attention-header">
+          <div class="pulse-dot"></div>
+          <div class="attention-title">Needs Attention</div>
+        </div>
+        <div class="ticket-item"><span class="priority-tag high">● High</span><div class="ticket-info"><div class="ticket-title">Presence status sync delay between devices</div><div class="ticket-meta">TKT-867 · Cliq · 2d ago</div></div></div>
+        <div class="ticket-item"><span class="priority-tag medium">● Medium</span><div class="ticket-info"><div class="ticket-title">Need API to fetch visitor journey data</div><div class="ticket-meta">TKT-068 · SalesIQ · 3d ago</div></div></div>
+        <div class="ticket-item"><span class="priority-tag critical">● Critical</span><div class="ticket-info"><div class="ticket-title">Fix message delivery delay in group chats</div><div class="ticket-meta">TSK-001 · Cliq · 6d ago</div></div></div>
+        <div class="ticket-item"><span class="priority-tag critical">● Critical</span><div class="ticket-info"><div class="ticket-title">Patch XSS vulnerability in chat widget</div><div class="ticket-meta">TSK-003 · Arattai · 2d ago</div></div></div>
+      </div>
+
+      <div class="section">
+        <div class="team-title">Team Load</div>
+        <div class="team-member"><div class="avatar">KR</div><div class="member-info"><div class="member-name-row"><span class="member-name">Karthik R</span></div><div class="member-bar-row"><div class="member-bar"><div class="member-bar-fill" style="width:25%;background:#22c55e;"></div></div></div></div><div class="member-right"><div class="member-count" style="color:#22c55e;">1</div></div></div>
+        <div class="team-member"><div class="avatar">PS</div><div class="member-info"><div class="member-name-row"><span class="member-name">Priya S</span></div><div class="member-bar-row"><div class="member-bar"><div class="member-bar-fill" style="width:75%;background:#f59e0b;"></div></div></div></div><div class="member-right"><div class="member-count" style="color:#f59e0b;">3</div></div></div>
+        <div class="team-member"><div class="avatar">AM</div><div class="member-info"><div class="member-name-row"><span class="member-name">Arun M</span></div><div class="member-bar-row"><div class="member-bar"><div class="member-bar-fill" style="width:50%;background:#f59e0b;"></div></div></div></div><div class="member-right"><div class="member-count" style="color:#f59e0b;">2</div></div></div>
+        <div class="team-member"><div class="avatar">DK</div><div class="member-info"><div class="member-name-row"><span class="member-name">Divya K</span></div><div class="member-bar-row"><div class="member-bar"><div class="member-bar-fill" style="width:50%;background:#f59e0b;"></div></div></div></div><div class="member-right"><div class="member-count" style="color:#f59e0b;">2</div></div></div>
+        <div class="team-member"><div class="avatar">RT</div><div class="member-info"><div class="member-name-row"><span class="member-name">Ravi T</span></div><div class="member-bar-row"><div class="member-bar"><div class="member-bar-fill" style="width:25%;background:#22c55e;"></div></div></div></div><div class="member-right"><div class="member-count" style="color:#22c55e;">1</div></div></div>
+        <div class="team-member"><div class="avatar">SP</div><div class="member-info"><div class="member-name-row"><span class="member-name">Sneha P</span></div><div class="member-bar-row"><div class="member-bar"><div class="member-bar-fill" style="width:0%;"></div></div></div></div><div class="member-right"><div class="member-count" style="color:var(--text-muted);">0</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ===================== TICKETS TAB ===================== -->
+<div id="tab-tickets" class="tab-content">
+  <div class="main">
+    <div class="filter-bar">
+      <div class="filter-group">
+        <span class="filter-label">PRODUCT:</span>
+        <button class="filter-btn active" onclick="filterTickets('product','all',this)">All</button>
+        <button class="filter-btn" onclick="filterTickets('product','cliq',this)">Cliq</button>
+        <button class="filter-btn" onclick="filterTickets('product','salesiq',this)">SalesIQ</button>
+        <button class="filter-btn" onclick="filterTickets('product','arattai',this)">Arattai</button>
+        <button class="filter-btn" onclick="filterTickets('product','others',this)">Others</button>
+      </div>
+      <div class="filter-group">
+        <span class="filter-label">STATUS:</span>
+        <button class="filter-btn active" onclick="filterTickets('status','all',this)">All</button>
+        <button class="filter-btn" onclick="filterTickets('status','open',this)">Open</button>
+        <button class="filter-btn" onclick="filterTickets('status','assigned',this)">Assigned</button>
+        <button class="filter-btn" onclick="filterTickets('status','in-progress',this)">In Progress</button>
+        <button class="filter-btn" onclick="filterTickets('status','resolved',this)">Resolved</button>
+        <button class="filter-btn" onclick="filterTickets('status','converted',this)">Converted to Task</button>
+      </div>
+    </div>
+
+    <div id="tickets-list">
+      <div class="ticket-card" data-product="cliq" data-status="open" style="border-left-color:#f59e0b;">
+        <div class="ticket-card-top">
+          <div class="ticket-card-left">
+            <span class="task-id">TKT-061</span>
+            <span class="product-tag cliq">Cliq</span>
+            <span class="priority-tag high">● High</span>
+          </div>
+          <div class="ticket-card-right">
+            <span style="color:var(--text-muted);font-size:11px;">Unassigned</span>
+            <span class="status-tag open">Open</span>
+          </div>
+        </div>
+        <div class="ticket-card-title">Users unable to see typing indicator in Cliq channels</div>
+        <div class="ticket-card-meta">from Cliq Team · Varun · 2026-03-24</div>
+      </div>
+
+      <div class="ticket-card" data-product="salesiq" data-status="assigned" style="border-left-color:#6b8cff;">
+        <div class="ticket-card-top">
+          <div class="ticket-card-left">
+            <span class="task-id">TKT-062</span>
+            <span class="product-tag salesiq">SalesIQ</span>
+            <span class="priority-tag low">● Low</span>
+            <span class="type-badge query">QUERY</span>
+          </div>
+          <div class="ticket-card-right">
+            <div class="assignee-cell"><div class="av-sm">DK</div> Divya</div>
+            <span class="status-tag assigned">Assigned</span>
+          </div>
+        </div>
+        <div class="ticket-card-title">How to configure webhook retry policy?</div>
+        <div class="ticket-card-meta">from SalesIQ Team · Meena · 2026-03-24</div>
+      </div>
+
+      <div class="ticket-card" data-product="arattai" data-status="open" style="border-left-color:#6b8cff;">
+        <div class="ticket-card-top">
+          <div class="ticket-card-left">
+            <span class="task-id">TKT-063</span>
+            <span class="product-tag arattai">Arattai</span>
+            <span class="priority-tag medium">● Medium</span>
+          </div>
+          <div class="ticket-card-right">
+            <span style="color:var(--text-muted);font-size:11px;">Unassigned</span>
+            <span class="status-tag open">Open</span>
+          </div>
+        </div>
+        <div class="ticket-card-title">Chat history search returns incomplete results</div>
+        <div class="ticket-card-meta">from Arattai Team · Deepak · 2026-03-23</div>
+      </div>
+
+      <div class="ticket-card" data-product="cliq" data-status="in-progress" style="border-left-color:#6b8cff;">
+        <div class="ticket-card-top">
+          <div class="ticket-card-left">
+            <span class="task-id">TKT-064</span>
+            <span class="product-tag cliq">Cliq</span>
+            <span class="priority-tag medium">● Medium</span>
+          </div>
+          <div class="ticket-card-right">
+            <div class="assignee-cell"><div class="av-sm">PS</div> Priya</div>
+            <span class="status-tag in-progress">In Progress</span>
+          </div>
+        </div>
+        <div class="ticket-card-title">Need support for custom emoji reactions</div>
+        <div class="ticket-card-meta">from Cliq Team · Anjali · 2026-03-22</div>
+      </div>
+
+      <div class="ticket-card" data-product="salesiq" data-status="assigned" style="border-left-color:#ef4444;">
+        <div class="ticket-card-top">
+          <div class="ticket-card-left">
+            <span class="task-id">TKT-065</span>
+            <span class="product-tag salesiq">SalesIQ</span>
+            <span class="priority-tag critical">● Critical</span>
+          </div>
+          <div class="ticket-card-right">
+            <div class="assignee-cell"><div class="av-sm">AM</div> Arun</div>
+            <span class="status-tag assigned">Assigned</span>
+          </div>
+        </div>
+        <div class="ticket-card-title">SalesIQ widget not loading on Safari 17.4</div>
+        <div class="ticket-card-meta">from SalesIQ Team · Raj · 2026-03-23</div>
+      </div>
+
+      <div class="ticket-card" data-product="arattai" data-status="resolved" style="border-left-color:#22c55e;">
+        <div class="ticket-card-top">
+          <div class="ticket-card-left">
+            <span class="task-id">TKT-066</span>
+            <span class="product-tag arattai">Arattai</span>
+            <span class="priority-tag low">● Low</span>
+            <span class="type-badge query">QUERY</span>
+          </div>
+          <div class="ticket-card-right">
+            <div class="assignee-cell"><div class="av-sm">KR</div> Karthik</div>
+            <span class="status-tag resolved">Resolved</span>
+          </div>
+        </div>
+        <div class="ticket-card-title">What's the max file size we support for attachments?</div>
+        <div class="ticket-card-meta">from Arattai Team · Nisha · 2026-03-21</div>
+      </div>
+
+      <div class="ticket-card" data-product="cliq" data-status="open" style="border-left-color:#f59e0b;">
+        <div class="ticket-card-top">
+          <div class="ticket-card-left">
+            <span class="task-id">TKT-067</span>
+            <span class="product-tag cliq">Cliq</span>
+            <span class="priority-tag high">● High</span>
+            <span class="type-badge unattended">🕐 2d UNATTENDED</span>
+          </div>
+          <div class="ticket-card-right">
+            <span style="color:var(--text-muted);font-size:11px;">Unassigned</span>
+            <span class="status-tag open">Open</span>
+          </div>
+        </div>
+        <div class="ticket-card-title">Presence status sync delay between devices</div>
+        <div class="ticket-card-meta">from Cliq Team · Suresh · 2026-03-22</div>
+      </div>
+
+      <div class="ticket-card" data-product="salesiq" data-status="open" style="border-left-color:#6b8cff;">
+        <div class="ticket-card-top">
+          <div class="ticket-card-left">
+            <span class="task-id">TKT-068</span>
+            <span class="product-tag salesiq">SalesIQ</span>
+            <span class="priority-tag medium">● Medium</span>
+            <span class="type-badge unattended">🕐 3d UNATTENDED</span>
+          </div>
+          <div class="ticket-card-right">
+            <span style="color:var(--text-muted);font-size:11px;">Unassigned</span>
+            <span class="status-tag open">Open</span>
+          </div>
+        </div>
+        <div class="ticket-card-title">Need API to fetch visitor journey data</div>
+        <div class="ticket-card-meta">from SalesIQ Team · Kavitha · 2026-03-21</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== TEAM TAB ===================== -->
+<div id="tab-team" class="tab-content">
+  <div class="team-layout">
+    <div class="team-sidebar">
+      <div class="sidebar-title">DEVELOPERS (6)</div>
+      <div class="dev-card active" onclick="selectDev('karthik', this)">
+        <div class="dev-avatar" style="background:linear-gradient(135deg,#2d4a2d,#3d6b3d);">KR</div>
+        <div class="dev-info">
+          <div class="dev-name">Karthik R</div>
+          <div class="dev-role">Senior Dev</div>
+          <div class="dev-bar"><div class="dev-bar-fill" style="width:25%;background:#22c55e;"></div></div>
+        </div>
+        <div class="dev-right"><div class="dev-count" style="color:#22c55e;">1</div><div class="dev-status status-normal">Normal</div></div>
+      </div>
+      <div class="dev-card" onclick="selectDev('priya', this)">
+        <div class="dev-avatar" style="background:linear-gradient(135deg,#4a3a1a,#6b521a);">PS</div>
+        <div class="dev-info">
+          <div class="dev-name">Priya S</div>
+          <div class="dev-role">Dev</div>
+          <div class="dev-bar"><div class="dev-bar-fill" style="width:75%;background:#f59e0b;"></div></div>
+        </div>
+        <div class="dev-right"><div class="dev-count" style="color:#f59e0b;">3</div><div class="dev-status status-busy">Busy</div></div>
+      </div>
+      <div class="dev-card" onclick="selectDev('arun', this)">
+        <div class="dev-avatar" style="background:linear-gradient(135deg,#4a3a1a,#6b521a);">AM</div>
+        <div class="dev-info">
+          <div class="dev-name">Arun M</div>
+          <div class="dev-role">Senior Dev</div>
+          <div class="dev-bar"><div class="dev-bar-fill" style="width:50%;background:#f59e0b;"></div></div>
+        </div>
+        <div class="dev-right"><div class="dev-count" style="color:#f59e0b;">2</div><div class="dev-status status-busy">Busy</div></div>
+      </div>
+      <div class="dev-card" onclick="selectDev('divya', this)">
+        <div class="dev-avatar" style="background:linear-gradient(135deg,#4a3a1a,#6b521a);">DK</div>
+        <div class="dev-info">
+          <div class="dev-name">Divya K</div>
+          <div class="dev-role">Dev</div>
+          <div class="dev-bar"><div class="dev-bar-fill" style="width:50%;background:#f59e0b;"></div></div>
+        </div>
+        <div class="dev-right"><div class="dev-count" style="color:#f59e0b;">2</div><div class="dev-status status-busy">Busy</div></div>
+      </div>
+      <div class="dev-card" onclick="selectDev('ravi', this)">
+        <div class="dev-avatar" style="background:linear-gradient(135deg,#2d4a2d,#3d6b3d);">RT</div>
+        <div class="dev-info">
+          <div class="dev-name">Ravi T</div>
+          <div class="dev-role">Lead</div>
+          <div class="dev-bar"><div class="dev-bar-fill" style="width:25%;background:#22c55e;"></div></div>
+        </div>
+        <div class="dev-right"><div class="dev-count" style="color:#22c55e;">1</div><div class="dev-status status-normal">Normal</div></div>
+      </div>
+      <div class="dev-card" onclick="selectDev('sneha', this)">
+        <div class="dev-avatar" style="background:linear-gradient(135deg,#2a2a3e,#3a3a52);opacity:0.6;">SP</div>
+        <div class="dev-info">
+          <div class="dev-name">Sneha P <span style="font-size:8px;color:#555;">●</span></div>
+          <div class="dev-role">Dev</div>
+          <div class="dev-bar"><div class="dev-bar-fill" style="width:0%;"></div></div>
+        </div>
+        <div class="dev-right"><div class="dev-count" style="color:var(--text-muted);">0</div><div class="dev-status status-available">Available</div></div>
+      </div>
+    </div>
+
+    <div class="team-detail" id="team-detail">
+      <div class="team-empty">
+        <div style="font-size:40px;margin-bottom:12px;">👆</div>
+        <div style="color:var(--text-muted);font-size:13px;">Select a developer to view their workload</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== NEW TICKET MODAL ===================== -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">📋 Create New Ticket</div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-info-box">
+      This form creates a new support ticket in the queue. It will appear in the Triage Queue for review. You can later assign it, convert it to a task, or resolve it directly.
+    </div>
+    <div class="form-group">
+      <label class="form-label">TICKET TITLE <span class="req">*</span></label>
+      <input class="form-input" type="text" placeholder="Brief summary of the issue or request..." id="ticketTitle">
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">PRODUCT <span class="req">*</span></label>
+        <select class="form-select" id="ticketProduct">
+          <option>Cliq</option>
+          <option>SalesIQ</option>
+          <option>Arattai</option>
+          <option>Others</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">PRIORITY <span class="req">*</span></label>
+        <select class="form-select" id="ticketPriority">
+          <option>Low</option>
+          <option selected>Medium</option>
+          <option>High</option>
+          <option>Critical</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label" style="color:#a855f7;">Assignee <span class="req">*</span></label>
+      <input class="form-input" type="text" placeholder="e.g. Cliq Team - Varun" id="ticketAssignee">
+    </div>
+    <div class="form-group">
+      <label class="form-label">DESCRIPTION <span class="req">*</span></label>
+      <textarea class="form-textarea" placeholder="Detailed description of the issue, steps to reproduce, expected behavior..." id="ticketDesc"></textarea>
+    </div>
+    <div class="form-group">
+      <label class="form-label">TYPE</label>
+      <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:12px;color:var(--text-secondary);">
+        <input type="checkbox" id="ticketIsQuery" style="width:14px;height:14px;accent-color:#6b8cff;">
+        This is a simple query (not a bug or requirement)
+      </label>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+      <button class="btn-submit" onclick="submitTicket()">Create Ticket</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"><span style="color:#22c55e;">✓</span> Ticket created successfully!</div>
+
+<script src="script.js"></script>
+</body>
+</html>
